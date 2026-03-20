@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Doctor>
+
+<div class="container mt-5">
+    <div class="row g-4">
+
+        @foreach (var doctor in Model)
+        {
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+
+                   
+
+                    <img src="~/img/@(doctor.Id).jpg"
+                         class="card-img-top"
+                         style="height:250px; object-fit:cover;" />
+
+                    <div class="card-body">
+
+                       
+                        <h5 class="card-title">@doctor.Name</h5>
+
+                       
+                        <p class="card-text text-muted">
+                            @doctor.Specification
+                        </p>
+
+                       
+                      <a href="~/Appointment/Create/?id=@doctor.Id" class="btn btn-primary"> Create Appointment</a>
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

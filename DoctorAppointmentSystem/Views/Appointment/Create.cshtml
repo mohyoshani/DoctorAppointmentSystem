@@ -1,0 +1,58 @@
+﻿@model Doctor
+
+    <div class="container mt-5">
+    <h2 class="mb-4">Create Appointment</h2>
+    <div>
+        <a href="/Appointment/Index"=">Back to List</a>
+    </div>
+    <form method="post">
+        <div class="mb-3">
+            <label for="DoctorId" class="form-label">Doctor</label>
+            <input type="hidden" class="form-control" id="DoctorId" name="DoctorId" value="@Model.Id" />
+        </div>
+       
+        <div class="mb-3">
+            <label for="PatientName" class="form-label">Patient Name</label>
+            <input type="text" class="form-control" id="PatientName" name="PatientName" required />
+        </div>
+     
+        <div class="mb-3">
+            <label for="AppointmentDate" class="form-label">Appointment Date</label>
+            <input type="text" class="form-control" id="AppointmentDate" name="AppointmentDate" required />
+        </div>
+        <div class="mb-3">
+            <label for="AppointmentTime" class="form-label">Appointment Time</label>
+            <input type="text" class="form-control" id="SessionTime" name="SessionTime" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Create Appointment</button>
+    </form>
+    </div>
+   
+<script>
+    $(document).ready(function () {
+
+        $("#AppointmentDate").datepicker({
+            dateFormat: "yy-mm-dd",
+            minDate: 0,
+            beforeShowDay: function (date) {
+                var day = date.getDay();
+                if (day == 5 || day == 6) {
+                    return [false, "", "غير متاح"];
+                }
+                return [true, "", "متاح"];
+            }
+        });
+
+        $("#SessionTime").timepicker({
+            timeFormat: "hh:mm tt",
+            minTime: "09:00 AM",
+            maxTime: "05:00 PM",
+            step: 30,
+            startTime: "09:00",
+            dynamic: false,
+            dropdown: true,
+            scrollbar: true
+        });
+
+    });
+</script>
