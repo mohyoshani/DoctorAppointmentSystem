@@ -27,16 +27,15 @@ namespace DoctorAppointmentSystem.Controllers
             return View(doctor);
         }
         [HttpPost]
-        public IActionResult Create(Appointment appointment)
+        public IActionResult Create( Appointment appointment)
         {
             bool isBooked = _context.Appointments
        .Any(a =>
        a.DoctorId == appointment.DoctorId &&
-       a.AppointmentDate == appointment.AppointmentDate &&
-       a.SessionTime == appointment.SessionTime  );
+       a.SessionTime == appointment.SessionTime);
+           
             if (!isBooked)
             {
-                appointment.Id = 0;
                 _context.Appointments.Add(appointment);
                 _context.SaveChanges();
                 return RedirectToAction("Index");

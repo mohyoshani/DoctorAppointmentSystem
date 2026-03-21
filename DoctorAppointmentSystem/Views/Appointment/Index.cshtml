@@ -3,43 +3,48 @@
 
 
 <h1>Appointment List</h1>
+<div class="text-end">
+        <a href="/Appointment/Create" class="btn btn-primary">Create Appointment</a>
+</div>
 
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                Appointment Date
-            </th>
-            <th>
-                Patient Time
-            </th>
-            <th>
-                Session Time
-            </th>
-            <th>
-               Doctor
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @item.AppointmentDate
-            </td>
-            <td>
-                @item.PatientName
-            </td>
-            <td>
-                @item.SessionTime
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Doctor.Name)
-            </td>
-       
-        </tr>
-}
-    </tbody>
-</table>
+<div class="container mt-3">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    Appointment Date
+                </th>
+                <th>
+                    Patient Time
+                </th>
+                <th>
+                    Session Time
+                </th>
+                <th>
+                    Doctor
+                </th>
+           
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.AppointmentDate
+                    </td>
+                    <td>
+                        @item.PatientName
+                    </td>
+                    <td>
+                        @item.SessionTime
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Doctor.Name)
+                    </td>
+      
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

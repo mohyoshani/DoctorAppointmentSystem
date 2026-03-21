@@ -2,15 +2,20 @@
 
     <div class="container mt-5">
     <h2 class="mb-4">Create Appointment</h2>
-    <div>
-        <a href="/Appointment/Index"=">Back to List</a>
+    <div class="text-end">
+        <a href="/Appointment/Index" class="btn btn-info">Back to List</a>
+
     </div>
-    <form method="post">
+    <div class="mb-3">
+        <label for="DoctorId" class="form-label">Doctor</label>
+        <input type="text" value="@Model.Name" class="form-control" readonly />
+    </div>
+    <form method="post" action="~/Appointment/Create">
+
         <div class="mb-3">
-            <label for="DoctorId" class="form-label">Doctor</label>
-            <input type="hidden" class="form-control" id="DoctorId" name="DoctorId" value="@Model.Id" />
+            <input type="hidden" placeholder="@Model.Name" class="form-control" id="DoctorId" name="DoctorId" value="@Model.Id" />
         </div>
-       
+      
         <div class="mb-3">
             <label for="PatientName" class="form-label">Patient Name</label>
             <input type="text" class="form-control" id="PatientName" name="PatientName" required />
